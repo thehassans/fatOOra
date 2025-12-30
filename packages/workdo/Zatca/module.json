@@ -1,0 +1,10 @@
+{
+    "name": "Zatca",
+    "alias": "ZATCA",
+    "description": "",
+    "priority": 860,
+    "version": 3.3,
+    "monthly_price": 0,
+    "yearly_price": 0,
+    "package_name": "zatca"
+}
