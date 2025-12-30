@@ -100,27 +100,15 @@ CREATE TABLE IF NOT EXISTS `zatca_invoices` (
   KEY `zatca_invoices_uuid_index` (`uuid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- -----------------------------------------------------
--- Add ZATCA Permission
--- -----------------------------------------------------
-INSERT INTO `permissions` (`name`, `guard_name`, `module`, `created_by`, `created_at`, `updated_at`) 
-SELECT 'zatca manage', 'web', 'Zatca', 0, NOW(), NOW()
-WHERE NOT EXISTS (SELECT 1 FROM `permissions` WHERE `name` = 'zatca manage' AND `module` = 'Zatca');
-
--- -----------------------------------------------------
--- Grant permission to company role (if exists)
--- -----------------------------------------------------
-INSERT INTO `role_has_permissions` (`permission_id`, `role_id`)
-SELECT p.id, r.id 
-FROM `permissions` p, `roles` r 
-WHERE p.name = 'zatca manage' 
-AND p.module = 'Zatca' 
-AND r.name = 'company'
-AND NOT EXISTS (
-    SELECT 1 FROM `role_has_permissions` rhp 
-    WHERE rhp.permission_id = p.id AND rhp.role_id = r.id
-);
-
 -- =====================================================
 -- ZATCA Tables Installation Complete
+-- =====================================================
+-- NOTE: After importing this SQL, run the following 
+-- Laravel command to add permissions:
+-- php artisan db:seed --class="Workdo\Zatca\Database\Seeders\PermissionTableSeeder"
+-- 
+-- Or manually insert the permission after the main 
+-- database is set up:
+-- INSERT INTO `permissions` (`name`, `guard_name`, `module`, `created_by`, `created_at`, `updated_at`) 
+-- VALUES ('zatca manage', 'web', 'Zatca', 0, NOW(), NOW());
 -- =====================================================
